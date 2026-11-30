@@ -36,14 +36,15 @@ API returns 409 otherwise and records `signedOffBy` and the time. `SIGNED_OFF` i
 | Method and path | Purpose | Task | State |
 |---|---|---|---|
 | `GET /reviews?q&status&reportType&year&sort&dir&page&pageSize` | Search reviews (FR-19) | T-23 | Used by UI, mocked, assumed |
-| `GET /vendors`, `POST /vendors`, `GET/PUT /vendors/{vendorId}` | Vendor CRUD | T-21 | Planned |
-| `POST /reports` | Create report item, return presigned PUT URL (PDF only) | T-22 | Planned |
-| `GET /reports/{reportId}` | Report status and metadata | T-23 | Planned |
-| `GET /reports/{reportId}/comparison` | Diff with page refs for both years | T-23 | Planned |
+| `GET /vendors`, `POST /vendors`, `GET/PUT /vendors/{vendorId}` | Vendor CRUD. Each vendor carries `systems`, `category`, `criticality`, `owner`, `reportCount`, `latestYear` | T-21 | Planned; GET and POST mocked |
+| `GET /reports?vendorId=` | A vendor's reports, for the upload screen's prior-report preview. **New, assumed: needs the matching BackendSo change** | T-23 | Mocked |
+| `POST /reports` | Create report item, return presigned PUT URL (PDF only) | T-22 | Planned; mocked |
+| `GET /reports/{reportId}` | Report status and metadata | T-23 | Planned; mocked |
+| `GET /reports/{reportId}/comparison` | Diff with page refs for both years | T-23 | Planned; mocked |
 | `GET /reports/{reportId}/pdf` | Presigned GET for the PDF | T-23 | Planned |
-| `POST /reports/{reportId}/changes/{changeId}/actions` | Confirm, edit or reject; final impact; comment | T-24 | Planned |
-| `POST /reports/{reportId}/sign-off` | 409 until every change is actioned | T-25 | Planned |
-| `POST /reports/{reportId}/excel` | Build Excel from reviewed diff, return presigned GET | T-26 | Planned |
+| `POST /reports/{reportId}/changes/{changeId}/actions` | Confirm, edit or reject; final impact; comment | T-24 | Planned; mocked |
+| `POST /reports/{reportId}/sign-off` | 409 until every change is actioned | T-25 | Planned; mocked |
+| `POST /reports/{reportId}/excel` | Build Excel from reviewed diff, return presigned GET | T-26 | Planned; mocked |
 
 ## `GET /reviews` response item
 
@@ -59,3 +60,20 @@ API returns 409 otherwise and records `signedOffBy` and the time. `SIGNED_OFF` i
 | `updatedAt` | timestamp | |
 
 Sortable by `vendorName`, `periodEnd`, `status`, `updatedAt`. Source: `frontend/src/api/reviews.ts`.
+
+## Upload screen (mocked, assumed)
+
+Schemas in `frontend/src/api/uploads.ts`. `POST /reports` body: `vendorId`, `system`, `reportType`,
+`reportKind`, `year`, `fileName`, `contentType` (`application/pdf` only, else 400). Response:
+`{ reportId, uploadUrl }`. The browser PUTs the PDF to `uploadUrl` with no bearer token.
+Report item fields: `reportId`, `vendorId`, `system`, `reportType`, `reportKind`, `year`,
+`periodEnd` (null until extraction succeeds), `status`, `priorReportId`, `failureReason`.
+
+## Review screen (mocked, assumed)
+
+Schemas in `frontend/src/api/comparison.ts`. `GET /reports/{id}/comparison` returns
+`{ report, prior, changes, signOff }`. Each change has `prior` and `current` sides
+(`value`, `page`, `excerpt`), `suggestedImpact` (always shown as suggested, D-08),
+`possibleRename`, `citationVerified` and the analyst `action` (`confirmed` | `edited` |
+`rejected`, `finalImpact`, `comment`, `by`, `at`). Sign-off body `{ conclusion }`; 409 while any
+change has no action (D-28). The Excel mock returns a CSV data URL until the template exists (O-16).
