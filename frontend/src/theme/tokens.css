@@ -7,7 +7,11 @@
 :root {
   /* Font: brand family is injected by fonts.ts from config; Arial is the site's own fallback. */
   --font-brand: 'FF Mark';
-  --font-sans: var(--font-brand), Arial, Helvetica, sans-serif;
+  /*
+   * Until the licensed font URL is configured, use the closest geometric sans the OS has.
+   * Avenir Next ships with macOS; Arial is the site's own fallback. Suggestion, not measured.
+   */
+  --font-sans: var(--font-brand), 'Avenir Next', Avenir, 'Helvetica Neue', Arial, Helvetica, sans-serif;
 
   /* Colour */
   --color-ink: #040505;

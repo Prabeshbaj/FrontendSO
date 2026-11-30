@@ -62,7 +62,7 @@ function Evidence({ label, side }: { label: string; side: Side | null }) {
         <>
           <p className={styles.value}>{side.value}</p>
           <blockquote className={styles.excerpt}>
-            <span className={styles.page}>Page {side.page}</span> “{side.excerpt}”
+            <span className={styles.pageRef}>Page {side.page}</span> “{side.excerpt}”
           </blockquote>
         </>
       ) : (
