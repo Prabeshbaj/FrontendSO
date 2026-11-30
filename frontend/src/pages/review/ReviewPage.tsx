@@ -225,7 +225,7 @@ export function ReviewPage() {
             </div>
             <div className={styles.bar} aria-hidden="true"><span style={{ width: `${(done / changes.length) * 100}%` }} /></div>
             <p className={styles.muted}>
-              Changes are computed in code from the two extractions. Claude only writes the explanation and a suggested impact.
+              Claude compared the two extractions and suggested these changes. Code checked that every change points at items and pages in both reports.
               You make every decision.
             </p>
             {changes.map((c) => <ChangeCard key={c.changeId} change={c} reportId={report.reportId} locked={signedOff} />)}
