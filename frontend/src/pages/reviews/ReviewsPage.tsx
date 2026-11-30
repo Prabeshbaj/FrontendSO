@@ -113,7 +113,7 @@ export function ReviewsPage() {
 
       <section aria-label="Search and filters" className={styles.filters}>
         <div className={styles.search}>
-          <SearchField label="Search vendor or system" value={query} onChange={setQuery} placeholder="e.g. Acme" />
+          <SearchField label="Search vendor or system" value={query} onChange={setQuery} placeholder="e.g. Nimbus" />
         </div>
         <Select
           label="Status"

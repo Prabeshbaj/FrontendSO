@@ -1,0 +1,10 @@
+.page { display: grid; gap: var(--space-5); padding-bottom: var(--space-7); }
+.filters { background: var(--color-surface-alt); border-radius: var(--radius-card); padding: var(--space-5); }
+.vendorCell { display: grid; }
+.vendor { color: var(--color-link); }
+.sub { color: var(--color-text-subtle); font-size: var(--text-small); font-weight: var(--weight-regular); }
+.form { display: grid; gap: var(--space-4); background: var(--color-surface-alt); border-radius: var(--radius-card); padding: var(--space-6); }
+.formTitle { font-size: var(--text-lead); line-height: var(--leading-lead); }
+.formGrid { display: grid; gap: var(--space-4); grid-template-columns: 1fr; }
+@media (min-width: 768px) { .formGrid { grid-template-columns: 1fr 1fr; } }
+.formActions { display: flex; gap: var(--space-3); flex-wrap: wrap; }

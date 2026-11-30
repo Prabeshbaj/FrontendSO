@@ -2,7 +2,10 @@ import { createBrowserRouter, Navigate } from 'react-router'
 import { LoginCallback } from '@/auth/LoginCallback'
 import { RequireAuth } from '@/auth/RequireAuth'
 import { PlaceholderPage } from '@/pages/PlaceholderPage'
+import { ReviewPage } from '@/pages/review/ReviewPage'
 import { ReviewsPage } from '@/pages/reviews/ReviewsPage'
+import { UploadPage } from '@/pages/uploads/UploadPage'
+import { VendorsPage } from '@/pages/vendors/VendorsPage'
 import { AppShell } from '@/theme/components'
 
 export const routes = [
@@ -15,9 +18,9 @@ export const routes = [
         children: [
           { index: true, element: <Navigate to="/reviews" replace /> },
           { path: 'reviews', element: <ReviewsPage /> },
-          { path: 'reviews/:reportId', element: <PlaceholderPage title="Review" text="Side-by-side finding and cited page view (FR-14) comes next." /> },
-          { path: 'vendors', element: <PlaceholderPage title="Vendors" text="Vendor list and add vendor. Not built yet." /> },
-          { path: 'uploads', element: <PlaceholderPage title="Upload report" text="Upload through a presigned S3 URL. Not built yet. Use synthetic PDFs only until O-4 is answered." /> },
+          { path: 'reviews/:reportId', element: <ReviewPage /> },
+          { path: 'vendors', element: <VendorsPage /> },
+          { path: 'uploads', element: <UploadPage /> },
           { path: '*', element: <PlaceholderPage title="Page not found" text="Check the address and try again." /> },
         ],
       },
