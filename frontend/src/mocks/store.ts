@@ -123,7 +123,7 @@ function seed(): State {
         ch('c5', 'CUECs', 'modified', 'Access review CUEC reworded',
           side('Customers review user access quarterly', 30, 'Customers are responsible for reviewing user access to their accounts on a quarterly basis.'),
           side('User entities review platform access at least quarterly', 31, 'User entities should review access to the platform at least quarterly.'),
-          'neutral', 'Matched by text similarity, not by ID. Wording changed; the obligation looks the same.', { possibleRename: true }),
+          'neutral', 'Claude matched these as the same item. The wording changed; the obligation looks the same.', { possibleRename: true }),
         ch('c6', 'Trust services categories', 'added', 'Confidentiality added to scope',
           null, side('Confidentiality', 8, 'the trust services criteria relevant to security, availability and confidentiality'),
           'positive', 'The report now covers an extra trust services category.'),

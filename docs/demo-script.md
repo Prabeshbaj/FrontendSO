@@ -9,7 +9,7 @@ Everything is invented, synthetic data. Refreshing the browser resets the demo.
 2. **Reviews**: every report with its status. Filter by status "Ready for review".
 3. **Nimbus Web Services, Compute and Storage, 2026** (`/reviews/rpt-nws-26`): the main story.
    - This report and the prior report side by side.
-   - 8 changes computed in code: a new exception, a remediated exception, a 15-day coverage gap,
+   - 8 changes suggested by Claude and checked in code: a new exception, a remediated exception, a 15-day coverage gap,
      a new subservice org, a reworded CUEC flagged "Possible rename", a new trust services
      category, a new auditor, and one flagged "Citation not verified".
    - Every Claude tag says "(suggested)". Confirm a few, Edit one (change the impact, add a
