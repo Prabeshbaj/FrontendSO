@@ -15,7 +15,7 @@ Source: `architecture-v2.md` in BackendSo (draft v2.1, 2026-11-26). This describ
 | 7 | Workflow step 1: Textract reads every page (async job with TABLES + LAYOUT; Step Functions waits and checks, no Lambda). | System |
 | 8 | Workflow step 2: `collect_text` Lambda saves page text and tables as `pages.json`. | System |
 | 9 | Workflow step 3: `extract` Lambda sends page text to Claude on Bedrock, validates the JSON schema, verifies each citation in code, saves `extraction.json`. | System |
-| 10 | Workflow step 4: `compare` Lambda finds the prior report of the same vendor, report type and system, sends both extractions to Claude, which returns the change list with a one-line explanation and a suggested tag per change (D-09). Code checks every referenced item, page and excerpt exists in the two extractions. Saves `diff.json`. | System |
+| 10 | Workflow step 4: `compare` Lambda finds the prior report of the same vendor, report type and system, sends both extractions to Claude, which returns the change list with a one-line explanation and a suggested tag per change (D-09). Code only parses the output into the diff schema; there is no code check of the changes. Saves `diff.json`. | System |
 | 11 | Status set to `READY_FOR_REVIEW` in DynamoDB (or `NO_PRIOR` / `FAILED`). | System |
 | 12 | Analyst confirms, edits or rejects each change. Edits are saved with user and time. | **Analyst** |
 | 13 | On "Generate Excel", the API Lambda fills the template with openpyxl from the reviewed diff, saves `comparison.xlsx` to S3, and returns a download link. | System |
